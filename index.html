@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tiffmon — Fresh Veg Tiffin, Gurugram</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#faf6f0;--cream2:#f3ede3;--cream3:#e8dfd0;
+  --green:#1a5c38;--green2:#2d7a50;--green3:#52b788;--green-light:#d4edda;
+  --saffron:#e07b1a;--saffron2:#f5a04a;--saffron-light:#fdebd0;
+  --dark:#1c1208;--mid:#4a3728;--muted:#8a7060;--border:#ddd5c8;
+  --white:#ffffff;--radius:18px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--green3);border-radius:50px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(250,246,240,0.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:70px;
+  animation:navIn 0.6s ease;
+}
+@keyframes navIn{from{transform:translateY(-100%);}to{transform:none;}}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--green);cursor:pointer;letter-spacing:-1px;}
+.nav-logo span{color:var(--saffron);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:50px;cursor:pointer;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--green);background:var(--green-light);}
+.nav-right{display:flex;gap:10px;align-items:center;}
+.nav-login{background:var(--cream2);color:var(--dark);padding:9px 20px;border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+.nav-login:hover{background:var(--cream3);}
+.nav-cta{background:var(--green);color:white;padding:10px 22px;border-radius:50px;font-size:0.88rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;box-shadow:0 4px 16px rgba(26,92,56,0.25);}
+.nav-cta:hover{background:var(--green2);transform:translateY(-1px);}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:70px;min-height:100vh;}
+.page.active{display:block;animation:pgIn 0.4s ease;}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+/* ── HERO ── */
+.hero{
+  min-height:92vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:60px 5% 80px;gap:60px;
+  background:linear-gradient(160deg,var(--cream) 0%,var(--cream2) 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(82,183,136,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-80px;left:10%;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,123,26,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-light);color:var(--green);
+  font-size:0.8rem;font-weight:700;padding:7px 18px;border-radius:50px;
+  margin-bottom:24px;letter-spacing:0.3px;border:1px solid rgba(26,92,56,0.15);
+  animation:fadeUp 0.7s ease 0.1s both;
+}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:900;line-height:1.08;color:var(--dark);margin-bottom:22px;
+  animation:fadeUp 0.7s ease 0.2s both;
+}
+.hero h1 em{font-style:italic;color:var(--green);}
+.hero h1 .highlight{
+  position:relative;display:inline-block;color:var(--saffron);
+}
+.hero h1 .highlight::after{
+  content:'';position:absolute;left:0;bottom:-4px;right:0;height:4px;
+  background:var(--saffron);border-radius:50px;opacity:0.4;
+}
+.hero-desc{font-size:1.05rem;color:var(--muted);line-height:1.75;margin-bottom:36px;font-weight:400;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.4s both;}
+.btn-primary{background:var(--green);color:white;padding:15px 32px;border-radius:50px;font-weight:700;font-size:0.95rem;cursor:pointer;border:none;transition:all 0.25s;box-shadow:0 6px 24px rgba(26,92,56,0.3);}
+.btn-primary:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 10px 32px rgba(26,92,56,0.35);}
+.btn-secondary{background:transparent;color:var(--green);padding:15px 32px;border-radius:50px;font-weight:600;font-size:0.95rem;cursor:pointer;border:2px solid var(--green);transition:all 0.25s;}
+.btn-secondary:hover{background:var(--green-light);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* HERO VISUAL */
+.hero-visual{display:flex;flex-direction:column;gap:16px;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-big-card{
+  background:var(--white);border-radius:24px;padding:28px;
+  box-shadow:0 20px 60px rgba(28,18,8,0.1);border:1px solid var(--border);
+}
+.hcard-emoji{font-size:3rem;margin-bottom:14px;}
+.hcard-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin-bottom:6px;}
+.hcard-sub{color:var(--muted);font-size:0.85rem;line-height:1.6;}
+.hero-mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.mini-card{background:var(--white);border-radius:16px;padding:18px;border:1px solid var(--border);box-shadow:0 4px 20px rgba(28,18,8,0.06);}
+.mini-card .ico{font-size:1.4rem;margin-bottom:8px;}
+.mini-card h4{font-size:0.88rem;font-weight:700;margin-bottom:4px;}
+.mini-card p{color:var(--muted);font-size:0.78rem;line-height:1.5;}
+
+/* TICKER */
+.ticker{background:var(--green);padding:12px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;gap:48px;animation:tick 20s linear infinite;}
+.ticker-item{color:white;font-size:0.85rem;font-weight:500;display:flex;align-items:center;gap:10px;}
+.ticker-dot{width:5px;height:5px;background:var(--saffron2);border-radius:50%;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{background:var(--white);display:flex;justify-content:space-around;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--border);}
+.stat{padding:36px 24px;text-align:center;flex:1;min-width:150px;border-right:1px solid var(--border);position:relative;}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;color:var(--green);line-height:1;}
+.stat-label{font-size:0.82rem;color:var(--muted);margin-top:6px;font-weight:500;}
+
+/* SECTIONS */
+.section{padding:90px 5%;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.stag{display:inline-flex;align-items:center;gap:6px;background:var(--saffron-light);color:var(--saffron);font-size:0.75rem;font-weight:700;padding:5px 14px;border-radius:50px;margin-bottom:14px;letter-spacing:0.5px;text-transform:uppercase;}
+.sh2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;color:var(--dark);margin-bottom:14px;line-height:1.15;}
+.sh2 em{font-style:italic;color:var(--green);}
+.sdesc{color:var(--muted);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:52px;}
+
+/* MENU SECTION */
+.menu-section{background:var(--cream2);}
+.menu-day-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+.mtab{padding:9px 20px;border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);transition:all 0.2s;}
+.mtab.active,.mtab:hover{background:var(--green);color:white;border-color:var(--green);}
+.menu-display{background:var(--white);border-radius:24px;padding:36px;border:1px solid var(--border);box-shadow:0 8px 40px rgba(28,18,8,0.06);}
+.menu-live-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green);font-size:0.75rem;font-weight:700;padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.menu-items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:20px;}
+.menu-item-card{background:var(--cream);border-radius:16px;padding:18px;text-align:center;border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;}
+.menu-item-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(28,18,8,0.08);}
+.mico{font-size:2rem;margin-bottom:10px;}
+.mcat{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-weight:600;}
+.mval{font-size:0.92rem;font-weight:600;color:var(--dark);}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.feat-card{background:var(--white);border-radius:20px;padding:32px 28px;border:1px solid var(--border);transition:all 0.25s;}
+.feat-card:hover{box-shadow:0 16px 48px rgba(26,92,56,0.1);transform:translateY(-5px);border-color:var(--green3);}
+.feat-ico{width:54px;height:54px;border-radius:16px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px;}
+.feat-card h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;margin-bottom:10px;}
+.feat-card p{color:var(--muted);font-size:0.875rem;line-height:1.65;}
+
+/* SUBSCRIPTION FORM */
+.order-section{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);position:relative;overflow:hidden;}
+.order-section::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.order-section::after{content:'';position:absolute;bottom:-80px;left:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,0.03);}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
+.order-left h2{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;color:white;line-height:1.15;margin-bottom:16px;}
+.order-left h2 em{font-style:italic;color:var(--saffron2);}
+.order-left p{color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.7;margin-bottom:32px;}
+.order-perks{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.order-perks li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.85);font-size:0.9rem;}
+.perk-check{width:22px;height:22px;background:var(--saffron2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;}
+.order-form{background:var(--white);border-radius:24px;padding:36px;box-shadow:0 24px 80px rgba(0,0,0,0.2);}
+.order-form h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:800;margin-bottom:6px;color:var(--dark);}
+.order-form p{color:var(--muted);font-size:0.85rem;margin-bottom:28px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fg.full{grid-column:1/-1;}
+.flbl{font-size:0.75rem;font-weight:700;color:var(--mid);letter-spacing:0.5px;text-transform:uppercase;}
+.finput{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;color:var(--dark);background:var(--cream);outline:none;transition:border-color 0.2s;width:100%;}
+.finput:focus{border-color:var(--green);}
+.finput-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a7060' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.submit-btn{width:100%;padding:15px;background:var(--green);color:white;border:none;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.25s;margin-top:6px;box-shadow:0 4px 16px rgba(26,92,56,0.3);}
+.submit-btn:hover{background:var(--green2);transform:translateY(-1px);}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--cream2);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.testi-card{background:var(--white);border-radius:20px;padding:28px;border:1px solid var(--border);position:relative;}
+.testi-card::before{content:'"';font-family:'Fraunces',serif;font-size:5rem;color:var(--green-light);position:absolute;top:-10px;left:20px;line-height:1;}
+.testi-stars{color:var(--saffron);font-size:0.9rem;margin-bottom:14px;margin-top:20px;}
+.testi-text{color:var(--mid);font-size:0.92rem;line-height:1.7;margin-bottom:20px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.tauthor-av{width:40px;height:40px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;flex-shrink:0;}
+.tauthor-name{font-weight:700;font-size:0.9rem;}
+.tauthor-loc{font-size:0.75rem;color:var(--muted);}
+/* Write review */
+.review-form{background:var(--white);border-radius:24px;padding:32px;border:1px solid var(--border);margin-top:36px;max-width:600px;}
+.review-form h3{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:800;margin-bottom:6px;}
+.review-form p{color:var(--muted);font-size:0.85rem;margin-bottom:20px;}
+.star-picker{display:flex;gap:6px;margin-bottom:16px;}
+.star-btn{font-size:1.4rem;cursor:pointer;transition:transform 0.15s;background:none;border:none;}
+.star-btn:hover,.star-btn.on{transform:scale(1.2);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.blog-card{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:all 0.25s;cursor:pointer;}
+.blog-card:hover{box-shadow:0 16px 48px rgba(28,18,8,0.1);transform:translateY(-4px);}
+.blog-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:var(--cream2);}
+.blog-body{padding:22px;}
+.blog-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px;margin-bottom:10px;letter-spacing:0.3px;}
+.blog-body h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;line-height:1.4;}
+.blog-body p{color:var(--muted);font-size:0.83rem;line-height:1.6;}
+.blog-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--muted);}
+.read-more{color:var(--green);font-weight:600;font-size:0.82rem;background:none;border:none;cursor:pointer;}
+
+/* BLOG MODAL */
+.blog-modal-overlay{position:fixed;inset:0;background:rgba(28,18,8,0.6);backdrop-filter:blur(6px);z-index:400;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+.blog-modal-overlay.open{display:flex;}
+.blog-modal{background:var(--white);border-radius:24px;padding:40px;max-width:680px;width:100%;animation:pgIn 0.3s ease;}
+.bm-close{float:right;background:var(--cream2);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;margin-bottom:16px;}
+.bm-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:50px;margin-bottom:14px;}
+.bm-title{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:800;margin-bottom:10px;line-height:1.25;}
+.bm-meta{color:var(--muted);font-size:0.82rem;margin-bottom:24px;}
+.bm-content{color:var(--mid);font-size:0.95rem;line-height:1.8;}
+.bm-content p{margin-bottom:16px;}
+.bm-content h4{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;margin:20px 0 8px;color:var(--dark);}
+
+/* ACCOUNT PAGE */
+.account-hero{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);padding:60px 5% 50px;color:white;text-align:center;}
+.account-hero h1{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;margin-bottom:10px;}
+.account-hero p{opacity:0.8;font-size:1rem;}
+.account-body{padding:50px 5%;}
+/* Login card */
+.login-card{max-width:420px;margin:0 auto;background:var(--white);border-radius:24px;padding:40px;border:1px solid var(--border);box-shadow:0 12px 48px rgba(28,18,8,0.08);text-align:center;}
+.login-card h2{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;margin-bottom:8px;}
+.login-card p{color:var(--muted);font-size:0.88rem;margin-bottom:28px;line-height:1.6;}
+.google-btn{width:100%;padding:14px 20px;background:var(--white);border:1.5px solid var(--border);border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:all 0.2s;margin-bottom:14px;}
+.google-btn:hover{background:var(--cream2);border-color:var(--green);}
+.g-icon{width:20px;height:20px;}
+.login-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:0.8rem;margin:20px 0;}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+/* Logged in account dashboard */
+.acct-dashboard{display:none;}
+.acct-profile{display:flex;align-items:center;gap:16px;margin-bottom:32px;}
+.acct-av{width:60px;height:60px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;flex-shrink:0;}
+.acct-name{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:800;}
+.acct-email{color:var(--muted);font-size:0.85rem;}
+.acct-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:32px;}
+.acct-card{background:var(--white);border-radius:18px;padding:24px;border:1px solid var(--border);}
+.acct-card-ico{font-size:1.6rem;margin-bottom:10px;}
+.acct-card-num{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;color:var(--green);}
+.acct-card-lbl{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+.meal-progress{margin-bottom:32px;}
+.mp-label{display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;margin-bottom:10px;}
+.mp-bar{background:var(--cream2);border-radius:50px;height:12px;overflow:hidden;}
+.mp-fill{height:100%;background:linear-gradient(90deg,var(--green3),var(--green));border-radius:50px;transition:width 0.8s ease;}
+.meal-history h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:800;margin-bottom:16px;}
+.meal-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);font-size:0.88rem;}
+.meal-row:last-child{border-bottom:none;}
+.meal-info{flex:1;}
+.meal-date{font-size:0.78rem;color:var(--muted);margin-top:2px;}
+.m-badge{padding:4px 12px;border-radius:50px;font-size:0.72rem;font-weight:700;}
+.mb-done{background:var(--green-light);color:var(--green);}
+.mb-skip{background:#fef9c3;color:#a16207;}
+.mb-today{background:var(--saffron-light);color:var(--saffron);}
+.logout-link{color:var(--muted);font-size:0.85rem;background:none;border:none;cursor:pointer;margin-top:24px;text-decoration:underline;}
+
+/* CTA BAND */
+.cta-band{background:var(--green);padding:80px 5%;text-align:center;position:relative;overflow:hidden;}
+.cta-band::before{content:'🍱';position:absolute;font-size:8rem;opacity:0.05;top:50%;left:5%;transform:translateY(-50%);}
+.cta-band::after{content:'🥗';position:absolute;font-size:8rem;opacity:0.05;top:50%;right:5%;transform:translateY(-50%);}
+.cta-band h2{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;color:white;margin-bottom:14px;line-height:1.2;}
+.cta-band h2 em{font-style:italic;color:var(--saffron2);}
+.cta-band p{color:rgba(255,255,255,0.75);margin-bottom:32px;font-size:1rem;}
+
+/* CONTACT */
+.contact-section{padding:80px 5%;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1000px;margin:0 auto;}
+.contact-info h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;margin-bottom:14px;}
+.contact-info p{color:var(--muted);line-height:1.75;margin-bottom:32px;}
+.ci-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+.ci-ico{width:48px;height:48px;background:var(--green-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ci-label{font-size:0.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
+.ci-val{font-size:0.95rem;font-weight:500;}
+.contact-form-card{background:var(--white);border-radius:24px;padding:36px;border:1px solid var(--border);box-shadow:0 8px 40px rgba(28,18,8,0.06);}
+.contact-form-card h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:800;margin-bottom:24px;}
+
+/* FOOTER */
+footer{background:var(--dark);color:#9a8878;padding:60px 5% 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.flogo{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:white;margin-bottom:10px;}
+.flogo span{color:var(--saffron);}
+.fdesc{font-size:0.85rem;line-height:1.7;margin-bottom:20px;}
+.fsocials{display:flex;gap:10px;}
+.fsoc{width:36px;height:36px;border-radius:50%;background:#2a1f18;border:1px solid #3a2f28;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;transition:all 0.2s;}
+.fsoc:hover{background:var(--green);border-color:var(--green);}
+.fcol h4{color:white;font-size:0.88rem;font-weight:700;margin-bottom:16px;}
+.fcol a{display:block;color:#9a8878;text-decoration:none;font-size:0.84rem;margin-bottom:10px;cursor:pointer;transition:color 0.2s;}
+.fcol a:hover{color:var(--green3);}
+.fbottom{border-top:1px solid #2a1f18;padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;flex-wrap:wrap;gap:10px;}
+.fbottom-right{display:flex;gap:16px;}
+
+/* WHATSAPP BUTTON */
+.wa-btn{
+  position:fixed;bottom:28px;right:28px;z-index:200;
+  width:58px;height:58px;background:#25d366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 28px rgba(37,211,102,0.4);cursor:pointer;
+  transition:all 0.25s;text-decoration:none;font-size:1.6rem;
+  animation:waPop 0.5s ease 1s both;
+}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(37,211,102,0.5);}
+@keyframes waPop{from{opacity:0;transform:scale(0.5);}to{opacity:1;transform:scale(1);}}
+.wa-tooltip{position:absolute;right:68px;background:var(--dark);color:white;padding:7px 14px;border-radius:8px;font-size:0.78rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.wa-btn:hover .wa-tooltip{opacity:1;}
+
+/* PUSH NOTIF BANNER */
+.push-banner{background:var(--saffron-light);border:1px solid rgba(224,123,26,0.2);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin:20px 5% 0;flex-wrap:wrap;}
+.push-banner p{flex:1;font-size:0.88rem;color:var(--mid);}
+.push-banner p strong{color:var(--saffron);}
+.push-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;margin-left:auto;}
+.push-accept{background:var(--saffron);color:white;padding:8px 18px;border-radius:50px;font-size:0.82rem;font-weight:700;border:none;cursor:pointer;transition:background 0.2s;}
+.push-accept:hover{background:var(--saffron2);}
+
+/* TOAST */
+.toast{position:fixed;bottom:100px;right:28px;background:var(--green);color:white;padding:13px 22px;border-radius:12px;font-weight:600;font-size:0.88rem;z-index:999;transform:translateY(60px);opacity:0;transition:all 0.3s;box-shadow:0 8px 28px rgba(26,92,56,0.35);}
+.toast.show{transform:none;opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:50px 5%;}
+  .hero-visual{display:none;}
+  .order-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .frow{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stats{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<!-- PUSH NOTIFICATION BANNER -->
+<!-- <div class="push-banner" id="pushBanner">
+  <span>🔔</span>
+  <p><strong>Enable delivery notifications!</strong> Get notified when your tiffin is on the way.</p>
+  <button class="push-accept" onclick="enablePush()">Enable Now</button>
+  <button class="push-close" onclick="document.getElementById('pushBanner').style.display='none'">✕</button>
+</div> -->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Tiff<span>mon</span></div>
+  <div class="nav-links">
+    <a id="nl-home" class="active" onclick="showPage('home')">Home</a>
+    <a id="nl-menu" onclick="showPage('menu')">Menu</a>
+    <a id="nl-order" onclick="showPage('order')">Subscribe</a>
+    <a id="nl-blog" onclick="showPage('blog')">Blog</a>
+    <a id="nl-contact" onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-login" onclick="showPage('account')">
+      <span>👤</span> My Account
+    </button>
+    <button class="nav-cta" onclick="showPage('order')">Order Now</button>
+  </div>
+</nav>
+
+<!-- ════════════ HOME ════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🌿 100% Pure Veg · Gurugram U Block</div>
+      <h1>Real <em>home food</em>,<br>delivered with <span class="highlight">love</span></h1>
+      <p class="hero-desc">Skip the cooking stress. Tiffmon delivers fresh, nutritious vegetarian tiffins right to your doorstep in U Block, Gurugram — every single day.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('order')">Subscribe Now →</button>
+        <button class="btn-secondary" onclick="showPage('menu')">View Today's Menu</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-big-card">
+        <div class="hcard-emoji">🍱</div>
+        <div class="hcard-title">Today's Special Tiffin</div>
+        <div class="hcard-sub" id="hero-today-menu">Dal Makhani · Paneer Sabzi · Jeera Rice · 3 Rotis · Gulab Jamun</div>
+      </div>
+      <div class="hero-mini-cards">
+        <div class="mini-card"><div class="ico">⏰</div><h4>80 Day Validity</h4><p>30 meals, use anytime within 80 days</p></div>
+        <div class="mini-card"><div class="ico">📍</div><h4>U Block</h4><p>Hyperlocal delivery — hot & on time</p></div>
+        <div class="mini-card"><div class="ico">🌿</div><h4>Pure Veg</h4><p>Dedicated vegetarian kitchen</p></div>
+        <div class="mini-card"><div class="ico">⭐</div><h4>4.9 Rated</h4><p>Loved by 500+ happy customers</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker">
+      <span class="ticker-item"><span class="ticker-dot"></span>Fresh Dal Tadka Today</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Paneer Butter Masala · Wednesday Special</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Free delivery within U Block</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>30 Meals · 80 Days Validity · ₹2,999</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Skip any day — meals never expire early</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>500+ happy subscribers in Gurugram</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Fresh Dal Tadka Today</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Paneer Butter Masala · Wednesday Special</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Free delivery within U Block</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>30 Meals · 80 Days Validity · ₹2,999</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Skip any day — meals never expire early</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>500+ happy subscribers in Gurugram</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Subscribers</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Meals Per Plan</div></div>
+    <div class="stat"><div class="stat-num">80</div><div class="stat-label">Days Validity</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Hidden Charges</div></div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section">
+    <div class="section-inner">
+      <div class="stag">✨ Why Choose Us</div>
+      <h2 class="sh2">More than a meal —<br>it's <em>home on a plate</em></h2>
+      <p class="sdesc">Every tiffin is crafted with love, using fresh ingredients and time-tested recipes that taste like your mom's cooking.</p>
+      <div class="features-grid">
+        <div class="feat-card"><div class="feat-ico">🥗</div><h3>Pure Veg Kitchen</h3><p>100% dedicated vegetarian kitchen. No cross-contamination, no compromise. Sattvic cooking at its best.</p></div>
+        <div class="feat-card"><div class="feat-ico">🧑‍🍳</div><h3>Homestyle Recipes</h3><p>Recipes passed down through generations. No artificial flavors, no excessive oil — just honest, wholesome cooking.</p></div>
+        <div class="feat-card"><div class="feat-ico">📦</div><h3>Hygienic Packaging</h3><p>Food-safe, leak-proof tiffin boxes. Eco-friendly materials that keep your meal fresh and warm.</p></div>
+        <div class="feat-card"><div class="feat-ico">🔄</div><h3>Skip Anytime</h3><p>Travel plans? Going out? Skip a day and your meals stay valid. Full flexibility, zero penalty.</p></div>
+        <div class="feat-card"><div class="feat-ico">🔔</div><h3>Delivery Alerts</h3><p>Get notified the moment your tiffin is on the way. Never miss a meal or wonder where it is.</p></div>
+        <div class="feat-card"><div class="feat-ico">💚</div><h3>Nutritionally Balanced</h3><p>Every tiffin designed by nutrition-aware cooks. Dal + sabzi + rice + roti = complete, balanced nutrition.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS PREVIEW -->
+  <div class="section testi-section">
+    <div class="section-inner">
+      <div class="stag">💬 Customer Love</div>
+      <h2 class="sh2">What our subscribers <em>say</em></h2>
+      <div class="testi-grid" id="home-testi-grid"></div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn-secondary" onclick="showPage('testimonials')">Read All Reviews →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <h2>Ready for stress-free,<br><em>delicious</em> daily meals?</h2>
+    <p>Join 500+ happy subscribers in U Block, Gurugram today</p>
+    <button class="btn-primary" onclick="showPage('order')">Get Started — ₹2,999 →</button>
+  </div>
+</div>
+
+<!-- ════════════ MENU ════════════ -->
+<div class="page" id="page-menu">
+  <div class="section" style="padding-top:100px">
+    <div class="section-inner">
+      <div class="stag">🍱 Live Menu</div>
+      <h2 class="sh2">Fresh menu, <em>every day</em></h2>
+      <p class="sdesc">Our menu rotates daily to keep things exciting. All meals are 100% vegetarian and freshly prepared each morning.</p>
+      <div class="menu-day-tabs" id="menuTabs"></div>
+      <div class="menu-display">
+        <div class="menu-live-badge" id="menuLiveBadge">
+          <div class="live-dot"></div>
+          <span id="menuLiveLabel">Live — Today's Menu</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div id="menuDayTitle" style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:800;"></div>
+            <div id="menuDayTag" style="margin-top:6px;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="background:var(--green-light);color:var(--green);font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:50px;">🌿 VEG</span>
+            <span style="background:var(--saffron-light);color:var(--saffron);font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:50px;">5 Items</span>
+          </div>
+        </div>
+        <div class="menu-items-grid" id="menuItemsGrid"></div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <p style="color:var(--muted);font-size:0.85rem;">Menu updates daily. Subscribe to get delivery notifications.</p>
+          <button class="btn-primary" onclick="showPage('order')">Subscribe for ₹2,999 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ORDER / SUBSCRIBE ════════════ -->
+<div class="page" id="page-order">
+  <div class="order-section section">
+    <div class="order-grid section-inner">
+      <div class="order-left">
+        <div class="stag" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.2);">📦 Subscribe Now</div>
+        <h2>Start your <em>tiffin journey</em> today</h2>
+        <p>30 fresh vegetarian meals, 80 days to enjoy them — on your schedule, at your door.</p>
+        <ul class="order-perks">
+          <li><div class="perk-check">✓</div>30 complete meals (dal + sabzi + rice + roti + sweet)</li>
+          <li><div class="perk-check">✓</div>80 days validity — skip freely</li>
+          <li><div class="perk-check">✓</div>Hot delivery to your U Block address</li>
+          <li><div class="perk-check">✓</div>WhatsApp delivery alerts</li>
+          <li><div class="perk-check">✓</div>Weekly rotating menu — never boring</li>
+          <li><div class="perk-check">✓</div>Weekend specials every Saturday & Sunday</li>
+        </ul>
+        <div style="margin-top:32px;background:rgba(255,255,255,0.1);border-radius:16px;padding:20px;">
+          <div style="font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:white;">₹2,999</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:0.88rem;margin-top:4px;">per plan · ~₹100 per meal</div>
+        </div>
+      </div>
+      <div class="order-form">
+        <h3>Book Your Subscription</h3>
+        <p>Fill in your details and we'll activate your plan within 2 hours</p>
+        <div class="frow">
+          <div class="fg"><div class="flbl">Full Name *</div><input class="finput" id="o_name" placeholder="Your full name"/></div>
+          <div class="fg"><div class="flbl">Phone *</div><input class="finput" id="o_phone" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="fg" style="margin-bottom:14px"><div class="flbl">Delivery Address</div><input class="finput" id="o_address" placeholder="House no., U Block, Gurugram"/></div>
+        <div class="frow">
+          <div class="fg"><div class="flbl">Meal Preference</div>
+            <select class="finput finput-select" id="o_pref">
+              <option>Regular Veg</option>
+              <option>No Onion / No Garlic</option>
+              <option>Jain Food</option>
+            </select>
+          </div>
+          <div class="fg"><div class="flbl">Start Date</div><input class="finput" id="o_start" type="date"/></div>
+        </div>
+        <div class="fg" style="margin-bottom:14px"><div class="flbl">Special Instructions</div><input class="finput" id="o_notes" placeholder="Allergies, delivery time preference..."/></div>
+        <div class="frow" style="margin-bottom:14px">
+          <div class="fg"><div class="flbl">Payment Method</div>
+            <select class="finput finput-select" id="o_pay">
+              <option>UPI (GPay / PhonePe)</option>
+              <option>Cash on Delivery</option>
+              <option>Bank Transfer</option>
+              <option>Card</option>
+            </select>
+          </div>
+          <div class="fg" style="justify-content:flex-end;padding-bottom:0;">
+            <div style="background:var(--green-light);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--green);">₹2,999</div>
+              <div style="font-size:0.72rem;color:var(--muted);">Total Amount</div>
+            </div>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="submitOrder()">🍱 Book My Subscription</button>
+        <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin-top:12px;">We'll call/WhatsApp you within 2 hours to confirm</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TESTIMONIALS PAGE ════════════ -->
+<div class="page" id="page-testimonials">
+  <div class="section testi-section" style="padding-top:100px">
+    <div class="section-inner">
+      <div class="stag">💬 Reviews</div>
+      <h2 class="sh2">What our <em>customers</em> say</h2>
+      <p class="sdesc">Real reviews from real subscribers in U Block, Gurugram.</p>
+      <div class="testi-grid" id="all-testi-grid"></div>
+      <div class="review-form" id="reviewForm">
+        <h3>Share Your Experience</h3>
+        <p>Tried Tiffmon? We'd love to hear from you! Sign in to leave a review.</p>
+        <div id="review-login-prompt" style="text-align:center;padding:20px 0;">
+          <button class="google-btn" style="max-width:280px;margin:0 auto;" onclick="simulateLogin()">
+            <svg class="g-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Sign in with Google to Review
+          </button>
+        </div>
+        <div id="review-write" style="display:none;">
+          <div class="star-picker" id="starPicker">
+            <button class="star-btn" data-star="1" onclick="setStar(1)">☆</button>
+            <button class="star-btn" data-star="2" onclick="setStar(2)">☆</button>
+            <button class="star-btn" data-star="3" onclick="setStar(3)">☆</button>
+            <button class="star-btn" data-star="4" onclick="setStar(4)">☆</button>
+            <button class="star-btn" data-star="5" onclick="setStar(5)">☆</button>
+          </div>
+          <div class="fg" style="margin-bottom:14px"><div class="flbl">Your Review</div><textarea class="finput" id="review-text" rows="3" placeholder="Share your experience with Tiffmon..."></textarea></div>
+          <button class="btn-primary" onclick="submitReview()">Submit Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ BLOG ════════════ -->
+<div class="page" id="page-blog">
+  <div class="section" style="padding-top:100px">
+    <div class="section-inner">
+      <div class="stag">📖 Nutrition & Tips</div>
+      <h2 class="sh2">Eat well, <em>live better</em></h2>
+      <p class="sdesc">Expert nutrition tips, healthy eating guides, and recipes from the Tiffmon kitchen.</p>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG MODAL -->
+<div class="blog-modal-overlay" id="blogModalOverlay">
+  <div class="blog-modal" id="blogModal">
+    <button class="bm-close" onclick="closeBlogModal()">✕</button>
+    <div class="bm-tag" id="bm-tag"></div>
+    <div class="bm-title" id="bm-title"></div>
+    <div class="bm-meta" id="bm-meta"></div>
+    <div class="bm-content" id="bm-content"></div>
+  </div>
+</div>
+
+<!-- ════════════ ACCOUNT ════════════ -->
+<div class="page" id="page-account">
+  <div class="account-hero">
+    <h1>My Account</h1>
+    <p>Track your meals, manage your subscription</p>
+  </div>
+  <div class="account-body">
+    <!-- Login Card -->
+    <div id="login-card-wrap">
+      <div class="login-card">
+        <h2>Welcome to Tiffmon</h2>
+        <p>Sign in with your Google account to track your meals, view delivery status, and manage your subscription.</p>
+        <button class="google-btn" onclick="simulateLogin()">
+          <svg class="g-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <div class="login-divider">or</div>
+        <div class="fg" style="margin-bottom:14px;text-align:left;"><div class="flbl">Phone Number</div><input class="finput" id="acct-phone" placeholder="+91 XXXXX XXXXX"/></div>
+        <button class="btn-primary" style="width:100%;" onclick="simulateLogin()">Send OTP →</button>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:16px;">Your data is safe and never shared with third parties.</p>
+      </div>
+    </div>
+    <!-- Dashboard (shown after login) -->
+    <div class="acct-dashboard" id="acct-dashboard">
+      <div class="acct-profile">
+        <div class="acct-av" id="acct-av">R</div>
+        <div>
+          <div class="acct-name" id="acct-name">Rahul Sharma</div>
+          <div class="acct-email" id="acct-email">rahul@gmail.com · U Block, Gurugram</div>
+        </div>
+        <button class="btn-secondary" style="margin-left:auto;padding:9px 20px;font-size:0.82rem;" onclick="logout()">Logout</button>
+      </div>
+      <div class="acct-cards">
+        <div class="acct-card"><div class="acct-card-ico">🍱</div><div class="acct-card-num" id="ac-meals">18</div><div class="acct-card-lbl">Meals Remaining</div></div>
+        <div class="acct-card"><div class="acct-card-ico">📅</div><div class="acct-card-num" id="ac-days">52</div><div class="acct-card-lbl">Days Validity Left</div></div>
+        <div class="acct-card"><div class="acct-card-ico">✅</div><div class="acct-card-num">12</div><div class="acct-card-lbl">Meals Delivered</div></div>
+        <div class="acct-card"><div class="acct-card-ico">⭐</div><div class="acct-card-num">4.8</div><div class="acct-card-lbl">Your Rating</div></div>
+      </div>
+      <div class="meal-progress">
+        <div class="mp-label"><span>Meals Used</span><span id="mp-text">12 / 30 meals</span></div>
+        <div class="mp-bar"><div class="mp-fill" id="mp-fill" style="width:40%"></div></div>
+      </div>
+      <!-- Notification prefs -->
+      <div style="background:var(--saffron-light);border-radius:16px;padding:20px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:1.4rem;">🔔</span>
+        <div style="flex:1;"><div style="font-weight:700;font-size:0.9rem;">Delivery Notifications</div><div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">Get notified when your tiffin is dispatched</div></div>
+        <button class="push-accept" id="notif-btn" onclick="toggleNotif(this)">Enable</button>
+      </div>
+      <div class="meal-history">
+        <h3>Recent Deliveries</h3>
+        <div id="meal-history-list"></div>
+        <button class="btn-secondary" style="margin-top:20px;padding:10px 24px;font-size:0.85rem;" onclick="showPage('order')">🔄 Renew Subscription</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CONTACT ════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="stag">📞 Contact Us</div>
+        <h2>Let's get in <em style="font-style:italic;color:var(--green)">touch</em></h2>
+        <p>Questions about your plan, delivery issues, bulk orders for office, or just want to say hi — we're here!</p>
+        <div class="ci-item"><div class="ci-ico">📍</div><div><div class="ci-label">Service Area</div><div class="ci-val">U Block, Gurugram, Haryana</div></div></div>
+        <div class="ci-item"><div class="ci-ico">📞</div><div><div class="ci-label">Call / WhatsApp</div><div class="ci-val">+91 XXXXX XXXXX</div></div></div>
+        <div class="ci-item"><div class="ci-ico">📧</div><div><div class="ci-label">Email</div><div class="ci-val">hello@tiffmon.in</div></div></div>
+        <div class="ci-item"><div class="ci-ico">🕐</div><div><div class="ci-label">Delivery Hours</div><div class="ci-val">Lunch 12:30–2 PM · Dinner 7:30–9 PM</div></div></div>
+      </div>
+      <div class="contact-form-card">
+        <h3>Send a Message</h3>
+        <div class="fg" style="margin-bottom:14px"><div class="flbl">Name</div><input class="finput" id="ct_name" placeholder="Your name"/></div>
+        <div class="fg" style="margin-bottom:14px"><div class="flbl">Phone</div><input class="finput" id="ct_phone" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="fg" style="margin-bottom:14px"><div class="flbl">Query Type</div>
+          <select class="finput finput-select" id="ct_type">
+            <option>New Subscription</option>
+            <option>Delivery Issue</option>
+            <option>Menu Feedback</option>
+            <option>Bulk / Office Order</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg" style="margin-bottom:20px"><div class="flbl">Message</div><textarea class="finput" id="ct_msg" rows="4" placeholder="How can we help?"></textarea></div>
+        <button class="submit-btn" onclick="submitContact()">Send Message 💬</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="flogo">Tiff<span>mon</span></div>
+      <p class="fdesc">Fresh, homestyle vegetarian tiffin delivered to your door in U Block, Gurugram. Subscribe once, eat well every day.</p>
+      <div class="fsocials">
+        <div class="fsoc">📘</div>
+        <div class="fsoc">📸</div>
+        <div class="fsoc">💬</div>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Navigate</h4>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('menu')">Menu</a>
+      <a onclick="showPage('order')">Subscribe</a>
+      <a onclick="showPage('blog')">Blog</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="fcol">
+      <h4>Account</h4>
+      <a onclick="showPage('account')">My Account</a>
+      <a onclick="showPage('account')">Track Meals</a>
+      <a onclick="showPage('testimonials')">Reviews</a>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <a>📍 U Block, Gurugram</a>
+      <a>📞 +91 XXXXX XXXXX</a>
+      <a>📧 hello@tiffmon.in</a>
+    </div>
+  </div>
+  <div class="fbottom">
+    <span>© 2026 Tiffmon. All rights reserved.</span>
+    <div class="fbottom-right"><a style="color:#9a8878;text-decoration:none;cursor:pointer">Privacy</a><a style="color:#9a8878;text-decoration:none;cursor:pointer">Terms</a></div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Tiffmon!%20I'm%20interested%20in%20subscribing." target="_blank">
+  <span>💬</span>
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const weeklyMenu = [
+  {day:'Sunday',dal:'Rajma',sabzi:'Chole',rice:'Biryani Rice',roti:2,sweet:'Ice Cream',tag:'Weekend Feast 🎉'},
+  {day:'Monday',dal:'Dal Tadka',sabzi:'Aloo Gobi',rice:'Jeera Rice',roti:3,sweet:'Gulab Jamun',tag:''},
+  {day:'Tuesday',dal:'Moong Dal',sabzi:'Bhindi Masala',rice:'Steamed Rice',roti:3,sweet:'Kheer',tag:''},
+  {day:'Wednesday',dal:'Chana Dal',sabzi:'Paneer Butter Masala',rice:'Matar Pulao',roti:2,sweet:'Rasgulla',tag:'Chef Special ⭐'},
+  {day:'Thursday',dal:'Arhar Dal',sabzi:'Mix Veg',rice:'Jeera Rice',roti:3,sweet:'Gajar Halwa',tag:''},
+  {day:'Friday',dal:'Masoor Dal',sabzi:'Palak Corn',rice:'Steamed Rice',roti:3,sweet:'Barfi',tag:''},
+  {day:'Saturday',dal:'Dal Makhani',sabzi:'Shahi Paneer',rice:'Matar Pulao',roti:2,sweet:'Kheer',tag:'Weekend Special 🎊'},
+];
+
+let reviews = [
+  {name:'Priya Verma',initial:'P',stars:5,text:'Tiffmon has been a lifesaver! Fresh, hot food every day. The dal makhani is exactly like home.',location:'U-12, Block U',color:'#e07b1a'},
+  {name:'Rahul Sharma',initial:'R',stars:5,text:'Best decision ever. Skipped a few days for travel and my meals were still waiting. Super flexible!',location:'U-45, Block U',color:'#1a5c38'},
+  {name:'Sneha Joshi',initial:'S',stars:5,text:'The paneer sabzi is unreal. Delivery is always on time. Totally worth every rupee.',location:'U-33, Block U',color:'#3b82f6'},
+  {name:'Amit Gupta',initial:'A',stars:4,text:'Really good quality and portion size. The rotis are soft and fresh. Would definitely recommend.',location:'U-78, Block U',color:'#9333ea'},
+  {name:'Meera Nair',initial:'M',stars:5,text:'They accommodate no-onion preference without any fuss. Such thoughtful service!',location:'U-56, Block U',color:'#ef4444'},
+  {name:'Vikram Singh',initial:'V',stars:4,text:'Affordable, tasty and consistent. Weekend specials are the highlight of the week!',location:'U-91, Block U',color:'#f97316'},
+];
+
+const blogPosts = [
+  {id:1,emoji:'🥗',tag:'Nutrition',title:'Why a balanced tiffin beats eating outside every time',date:'Feb 20, 2026',read:'4 min',excerpt:'Restaurant food is convenient but often loaded with oil, salt and preservatives. Here\'s what makes a home-cooked tiffin nutritionally superior.',content:`<p>When you eat outside regularly, you're often consuming 2-3x more oil than needed, along with excess sodium and hidden sugars. A well-planned tiffin changes all of that.</p><h4>The Dal Advantage</h4><p>Dal is one of India's most nutritionally complete foods. Rich in plant protein, fiber, iron and B-vitamins, a good dal provides energy that lasts for hours without the blood sugar crash from processed foods.</p><h4>The Roti Balance</h4><p>Whole wheat rotis are a slow-release carbohydrate. Unlike white rice or maida, they keep you fuller for longer and support steady energy levels through the afternoon.</p><h4>Why Sabzi Matters</h4><p>A well-cooked seasonal sabzi packs micronutrients that most people are chronically deficient in — zinc, magnesium, folate and vitamin C. The key is light cooking to preserve these nutrients.</p><p>At Tiffmon, every meal is designed with this balance in mind. It's not just food — it's a daily investment in your health.</p>`},
+  {id:2,emoji:'💧',tag:'Health Tips',title:'5 hydration tips to pair with your daily tiffin',date:'Feb 14, 2026',read:'3 min',excerpt:'What you drink alongside your meal is just as important as what you eat. These simple tips will maximize how your body absorbs nutrients.',content:`<p>Most of us focus entirely on what we eat and completely ignore when and how we hydrate. Here are five tips to get the most from your tiffin.</p><h4>1. Drink Water 30 Minutes Before Eating</h4><p>Drinking water just before a meal primes your digestive system without diluting stomach acid. Avoid large quantities during the meal itself.</p><h4>2. Warm Water After Meals</h4><p>A cup of warm water (not hot tea or coffee) after lunch aids digestion and helps the body break down fats more efficiently.</p><h4>3. Eat the Dal First</h4><p>Dal has high water content and helps prepare your digestive tract for the drier elements like roti and rice.</p><h4>4. Avoid Cold Drinks With Hot Food</h4><p>Cold beverages cause the stomach to work harder and can disrupt the digestive enzyme activity triggered by a hot meal.</p><h4>5. Coconut Water in Summer</h4><p>In Gurugram's summer heat, adding a glass of coconut water mid-afternoon replenishes electrolytes lost through sweat.</p>`},
+  {id:3,emoji:'🌾',tag:'Ingredients',title:'The story of the ingredients in your tiffin',date:'Feb 07, 2026',read:'5 min',excerpt:'From farm to tiffin box — how we source our vegetables, lentils and grains to ensure maximum freshness and nutrition.',content:`<p>Every morning before 6 AM, our kitchen team visits local vegetable markets to hand-pick the day's produce. Here's what goes into making your tiffin exceptional.</p><h4>Seasonal Vegetables</h4><p>We use only seasonal vegetables, which means the sabzi in your tiffin is at peak nutritional value and flavour. Off-season vegetables are often stored in cold storage for months — we avoid those entirely.</p><h4>Fresh Lentils</h4><p>Our dal is made from lentils sourced from trusted farmers in Rajasthan and MP. We use multiple varieties in rotation — arhar, masoor, moong, chana — to give you nutritional variety week to week.</p><h4>Whole Wheat Flour</h4><p>The atta used for our rotis is stone-ground whole wheat, which retains the bran and germ that commercial fine flour strips away. This makes a huge difference in fiber content.</p><p>Every ingredient is chosen not just for taste but for what it does for your body. That's the Tiffmon promise.</p>`},
+  {id:4,emoji:'🏃',tag:'Lifestyle',title:'How working professionals can eat healthy without cooking',date:'Jan 28, 2026',read:'4 min',excerpt:'Between meetings, deadlines and commutes, cooking feels impossible. Here\'s a practical guide to eating well without ever touching a stove.',content:`<p>If you work from home or commute daily in Gurugram, you know the struggle — by the time lunch rolls around, there's no time or energy to cook. Here's how to eat well anyway.</p><h4>The Tiffin Subscription Model</h4><p>A subscription tiffin is arguably the most efficient solution for working professionals. One payment, no daily decisions, fresh food at your door — it removes the mental load of meal planning entirely.</p><h4>Prep Smart on Weekends</h4><p>Use Sunday to stock up on fruits, yogurt and nuts. These don't require cooking and fill the nutritional gaps between tiffin meals.</p><h4>Skip the Office Canteen Trap</h4><p>Office canteens tend to overprice and underprepare. The food is often sitting out for hours. A fresh tiffin delivered at lunchtime beats this on both cost and quality.</p><h4>Hydration Desk Habit</h4><p>Keep a 1-litre water bottle visible on your desk. Studies show that visible water cues lead to 40% better daily hydration without any effort.</p>`},
+  {id:5,emoji:'🎯',tag:'Wellness',title:'Why skipping meals is the worst thing you can do',date:'Jan 18, 2026',read:'3 min',excerpt:'Many busy professionals skip lunch thinking they\'ll eat later. Here\'s exactly why this backfires — and how a reliable tiffin prevents it.',content:`<p>Skipping a meal might feel productive in the moment, but the consequences show up within hours and compound over time.</p><h4>The Blood Sugar Crash</h4><p>When you skip lunch, blood sugar drops significantly around 3-4 PM. This is why you feel foggy, irritable, and unable to focus in the late afternoon. A proper tiffin prevents this entirely.</p><h4>Overeating at Dinner</h4><p>People who skip lunch consume an average of 20-30% more calories at dinner to compensate. This late-night caloric load stresses digestion and disrupts sleep quality.</p><h4>Muscle Loss Over Time</h4><p>Without adequate protein and carbs at midday, the body begins breaking down muscle tissue for energy. This is particularly problematic for anyone with an active lifestyle.</p><p>The simplest solution? A reliable, pre-ordered tiffin removes the decision from the equation entirely. When food is coming to you, there's no excuse to skip.</p>`},
+  {id:6,emoji:'🌿',tag:'Recipes',title:'3 simple things you can add to your tiffin for extra nutrition',date:'Jan 10, 2026',read:'2 min',excerpt:'Small additions to your daily meal can dramatically increase its nutritional value. These three are easy, tasty and available everywhere.',content:`<p>A good tiffin is already nutritionally solid. But a few simple additions can take it to another level without any cooking effort.</p><h4>1. A Small Bowl of Curd</h4><p>Plain curd (dahi) is packed with probiotics that dramatically improve gut health and immune function. It also adds protein and cools the body in summer heat.</p><h4>2. A Handful of Mixed Nuts</h4><p>5-6 almonds + 2 walnuts + a few cashews alongside your tiffin adds healthy fats, vitamin E, and a satisfying crunch. This small addition can keep you full for an extra 2 hours.</p><h4>3. Sliced Cucumber or Carrot</h4><p>A simple raw vegetable alongside your cooked tiffin provides enzymes and raw fiber that aid in breaking down the cooked food. It takes 30 seconds to prepare and makes a genuine difference.</p><p>None of these require cooking. They're the highest-ROI nutritional upgrades you can make to your daily routine.</p>`},
+];
+
+let currentStar = 0;
+let isLoggedIn = false;
+const PAGES = ['home','menu','order','blog','testimonials','account','contact'];
+
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if (pg) { pg.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  const nl = document.getElementById('nl-'+id);
+  if (nl) nl.classList.add('active');
+}
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  renderMenu(new Date().getDay());
+  buildMenuTabs();
+  renderTestimonials();
+  renderBlog();
+  updateHeroMenu();
+  const todayStr = new Date().toISOString().split('T')[0];
+  document.getElementById('o_start').value = todayStr;
+});
+
+function updateHeroMenu() {
+  const m = weeklyMenu[new Date().getDay()];
+  if (m) document.getElementById('hero-today-menu').textContent = `${m.dal} · ${m.sabzi} · ${m.rice} · ${m.roti} Rotis · ${m.sweet}`;
+}
+
+// ── MENU ──
+function buildMenuTabs() {
+  const tabs = document.getElementById('menuTabs');
+  const today = new Date().getDay();
+  tabs.innerHTML = weeklyMenu.map((m,i)=>`
+    <div class="mtab ${i===today?'active':''}" onclick="renderMenu(${i},this)">${m.day}</div>`).join('');
+  renderMenu(today);
+}
+
+function renderMenu(idx, el) {
+  if (el) {
+    document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }
+  const m = weeklyMenu[idx];
+  const today = new Date().getDay();
+  const isToday = idx === today;
+  document.getElementById('menuLiveLabel').textContent = isToday ? `Live — Today's Menu (${m.day})` : `${m.day}'s Menu`;
+  document.getElementById('menuDayTitle').textContent = m.day + "'s Tiffin";
+  document.getElementById('menuDayTag').innerHTML = m.tag ? `<span style="background:var(--saffron-light);color:var(--saffron);font-size:0.78rem;font-weight:700;padding:5px 14px;border-radius:50px;">${m.tag}</span>` : '';
+  document.getElementById('menuItemsGrid').innerHTML = [
+    {ico:'🍲',cat:'Dal',val:m.dal},
+    {ico:'🥘',cat:'Sabzi',val:m.sabzi},
+    {ico:'🍚',cat:'Rice',val:m.rice},
+    {ico:'🫓',cat:'Roti',val:m.roti+' Fresh Rotis'},
+    {ico:'🍮',cat:'Sweet',val:m.sweet||'—'},
+    {ico:'🥗',cat:'Sides',val:'Salad + Achaar'},
+  ].map(item=>`
+    <div class="menu-item-card">
+      <div class="mico">${item.ico}</div>
+      <div class="mcat">${item.cat}</div>
+      <div class="mval">${item.val}</div>
+    </div>`).join('');
+}
+
+// ── TESTIMONIALS ──
+function renderTestimonials() {
+  const html = reviews.map(r=>`
+    <div class="testi-card">
+      <div class="testi-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="testi-text">"${r.text}"</div>
+      <div class="testi-author">
+        <div class="tauthor-av" style="background:${r.color}">${r.initial}</div>
+        <div>
+          <div class="tauthor-name">${r.name}</div>
+          <div class="tauthor-loc">📍 ${r.location}</div>
+        </div>
+      </div>
+    </div>`).join('');
+  const hg = document.getElementById('home-testi-grid');
+  const ag = document.getElementById('all-testi-grid');
+  if (hg) hg.innerHTML = html;
+  if (ag) ag.innerHTML = html;
+}
+
+// ── BLOG ──
+function renderBlog() {
+  document.getElementById('blogGrid').innerHTML = blogPosts.map(p=>`
+    <div class="blog-card" onclick="openBlog(${p.id})">
+      <div class="blog-img">${p.emoji}</div>
+      <div class="blog-body">
+        <div class="blog-tag">${p.tag}</div>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+      </div>
+      <div class="blog-footer">
+        <span>${p.date}</span>
+        <button class="read-more">Read ${p.read} →</button>
+      </div>
+    </div>`).join('');
+}
+
+function openBlog(id) {
+  const p = blogPosts.find(b=>b.id===id);
+  if (!p) return;
+  document.getElementById('bm-tag').textContent = p.tag;
+  document.getElementById('bm-title').textContent = p.title;
+  document.getElementById('bm-meta').textContent = `${p.date} · ${p.read} read`;
+  document.getElementById('bm-content').innerHTML = p.content;
+  document.getElementById('blogModalOverlay').classList.add('open');
+}
+function closeBlogModal() { document.getElementById('blogModalOverlay').classList.remove('open'); }
+document.getElementById('blogModalOverlay').addEventListener('click', e=>{if(e.target===document.getElementById('blogModalOverlay'))closeBlogModal();});
+
+// ── REVIEWS ──
+function setStar(n) {
+  currentStar = n;
+  document.querySelectorAll('.star-btn').forEach((b,i)=>{
+    b.textContent = i<n ? '★' : '☆';
+    b.classList.toggle('on', i<n);
+  });
+}
+
+function submitReview() {
+  const text = document.getElementById('review-text').value.trim();
+  if (!text || currentStar===0) { showToast('Please add a rating and review!', true); return; }
+  reviews.push({name:'You',initial:'Y',stars:currentStar,text,location:'U Block, Gurugram',color:'var(--green)'});
+  renderTestimonials();
+  document.getElementById('review-text').value='';
+  setStar(0);
+  showToast('✅ Review submitted! Thank you 🙏');
+}
+
+// ── ACCOUNT / LOGIN ──
+function simulateLogin() {
+  isLoggedIn = true;
+  document.getElementById('login-card-wrap').style.display='none';
+  document.getElementById('review-login-prompt').style.display='none';
+  document.getElementById('review-write').style.display='block';
+  document.getElementById('acct-dashboard').style.display='block';
+  renderMealHistory();
+  showToast('✅ Signed in successfully!');
+}
+
+function logout() {
+  isLoggedIn = false;
+  document.getElementById('login-card-wrap').style.display='block';
+  document.getElementById('acct-dashboard').style.display='none';
+  showToast('👋 Signed out');
+}
+
+function renderMealHistory() {
+  const history = [
+    {meal:'Dal Makhani Tiffin',date:'Today · Lunch · 1:15 PM',status:'today'},
+    {meal:'Paneer Butter Masala Tiffin',date:'28 Feb · Dinner · 8:10 PM',status:'done'},
+    {meal:'Rajma Chawal Tiffin',date:'27 Feb · Lunch · 1:05 PM',status:'done'},
+    {meal:'Weekend Special: Chole Bhature',date:'26 Feb · Lunch',status:'done'},
+    {meal:'Dinner Skipped',date:'25 Feb · Dinner',status:'skip'},
+    {meal:'Kadhi Pakora Tiffin',date:'24 Feb · Lunch · 1:20 PM',status:'done'},
+  ];
+  document.getElementById('meal-history-list').innerHTML = history.map(h=>`
+    <div class="meal-row">
+      <div class="meal-info">
+        <div style="font-weight:500">${h.meal}</div>
+        <div class="meal-date">${h.date}</div>
+      </div>
+      <span class="m-badge ${h.status==='today'?'mb-today':h.status==='done'?'mb-done':'mb-skip'}">
+        ${h.status==='today'?'Today':h.status==='done'?'Delivered':'Skipped'}
+      </span>
+    </div>`).join('');
+}
+
+// ── NOTIFICATIONS ──
+function enablePush() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        new Notification('Tiffmon 🍱', {body:'You\'ll now get delivery alerts! Your tiffin is on the way.'});
+        document.getElementById('pushBanner').style.display='none';
+        showToast('🔔 Notifications enabled!');
+      } else {
+        showToast('Notifications blocked. Enable from browser settings.', true);
+      }
+    });
+  } else {
+    document.getElementById('pushBanner').style.display='none';
+    showToast('🔔 Notifications enabled!');
+  }
+}
+
+function toggleNotif(btn) {
+  if (btn.textContent==='Enable') {
+    enablePush();
+    btn.textContent='Enabled ✓';
+    btn.style.background='var(--green)';
+  } else {
+    btn.textContent='Enable';
+    btn.style.background='var(--saffron)';
+  }
+}
+
+// ── FORMS ──
+function submitOrder() {
+  const name = document.getElementById('o_name').value.trim();
+  const phone = document.getElementById('o_phone').value.trim();
+  const address = document.getElementById('o_address').value.trim();
+  if (!name||!phone||!address) { showToast('Please fill in name, phone and address!', true); return; }
+  showToast(`🎉 Subscription booked for ${name}! We'll WhatsApp you shortly.`);
+  ['o_name','o_phone','o_address','o_notes'].forEach(id=>document.getElementById(id).value='');
+}
+
+function submitContact() {
+  const name = document.getElementById('ct_name').value.trim();
+  if (!name) { showToast('Please enter your name!', true); return; }
+  showToast('✅ Message sent! We\'ll reply on WhatsApp within 2 hours.');
+  ['ct_name','ct_phone','ct_msg'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ── TOAST ──
+function showToast(msg, err=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = err ? '#ef4444' : 'var(--green)';
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
